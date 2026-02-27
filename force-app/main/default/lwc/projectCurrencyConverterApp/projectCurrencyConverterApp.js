@@ -28,7 +28,7 @@ export default class ProjectCurrencyConverterApp extends LightningElement {
         this.convert();
     }
 
-    // conversion will be made asynchronously
+    // conversion will be made asynchronously here...
     async convert () {
         const API_URL = `
             https://api.exchangerate.host/convert?access_key=${this.accessKey}&
