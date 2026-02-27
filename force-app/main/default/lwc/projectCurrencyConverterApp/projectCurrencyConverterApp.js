@@ -28,6 +28,7 @@ export default class ProjectCurrencyConverterApp extends LightningElement {
         this.convert();
     }
 
+    // conversion will be made asynchronously
     async convert () {
         const API_URL = `
             https://api.exchangerate.host/convert?access_key=${this.accessKey}&
@@ -47,5 +48,4 @@ export default class ProjectCurrencyConverterApp extends LightningElement {
             console.error(this.error);
         }
     }
-
 }
