@@ -1,0 +1,69 @@
+:host {
+    --yellow: #f9ba49;
+    --dark-blue: #0b2451;
+
+    --font-12: .75rem;
+    --font-16: 1rem;
+    --font-24: 1.5rem;
+    --font-48: 3rem;
+}
+
+.custom-icon {
+    --slds-c-icon-color-foreground-default: var(--yellow);
+    --slds-c-icon-color-background: var(--yellow);
+    --slds-c-icon-color-foreground: var(--dark-blue);
+
+    transform: rotate(45deg);
+}
+
+.app {
+    /* Background of the app */
+    background-image: url('/sfsites/c/resource/CurrencyConverterBackground');
+    background-size: cover;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: var(--font-48);
+}
+
+.custom-card {
+    max-width: 520px;
+    background: var(--dark-blue);
+    border-radius: var(--font-24);
+    min-width: 370px;
+    padding: var(--font-16);
+}
+
+.result {
+    margin-bottom: var(--font-24);
+    color: var(--yellow);
+    font-size: var(--font-24);
+    font-weight: bold;
+}
+
+.result-to {
+    color: #fb8500;
+}
+
+img {
+    display: block;
+    margin: auto;
+}
+
+.baseline {
+    align-items: baseline;
+}
+
+button, button:hover, button:active {
+    background: var(--yellow);
+    color: var(--dark-blue);
+    padding: var(--font-12);
+    font-size: var(--font-24);
+    margin-top: var(--font-12);
+}
