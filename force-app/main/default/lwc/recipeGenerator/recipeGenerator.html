@@ -1,0 +1,110 @@
+<template>
+    <main class="app-container slds-var-p-around_medium">
+        <lightning-layout multiple-rows>
+            <lightning-layout-item size="12" medium-device-size="4" padding="horizontal-small">
+                <!-- Form that needs to be filled in as input -->
+                <c-recipe-form ongenerate={generateRecipe}></c-recipe-form>
+
+                <!-- Show Error widged when occured -->
+                <template if:true={error}>
+                    <div class="curved-borders slds-var-m-top_small slds-notify slds-notify_alert slds-alert_error" role="alert">
+                        <h3 class="slds-text-heading_small">{error}</h3>
+                    </div>
+                </template>
+            </lightning-layout-item>
+
+            <lightning-layout-item size="12" medium-device-size="8" padding="horizontal-small">
+                <!-- Generated recipe response from Prompt Builder -->
+                <template if:true={recipes}>
+                    <template for:each={recipes} for:item="recipe">
+                        <div key={recipe.recipe_name} class="slds-box slds-var-m-bottom_medium">
+                            <h2 class="slds-text-heading_large">{recipe.recipe_name}</h2>
+                            <p class="slds-var-p-vertical_small">{recipe.description}</p>
+                            <template for:each={recipe.tags} for:item="tag">
+                                <lightning-badge 
+                                  key={tag} 
+                                  label={tag}
+                                  class="slds-badge_inverse slds-var-m-vertical_medium">
+                                </lightning-badge>
+                            </template>
+
+                            <!-- Recipe Statistics -->
+                            <section>
+                                <c-recipe-statistic-box 
+                                    icon-name="utility:clock"
+                                    title="Preparation Time"
+                                    value={recipe.total_time}>
+                                </c-recipe-statistic-box>
+    
+                                <c-recipe-statistic-box 
+                                    icon-name="utility:food_and_drink"
+                                    title="Cook Time"
+                                    value={recipe.total_time}>
+                                </c-recipe-statistic-box>
+    
+                                <c-recipe-statistic-box 
+                                    icon-name="utility:data_model"
+                                    title="Difficulty"
+                                    value={recipe.difficulty}>
+                                </c-recipe-statistic-box>
+    
+                                <c-recipe-statistic-box 
+                                    icon-name="utility:user"
+                                    title="Servings"
+                                    value={recipe.serving}>
+                                </c-recipe-statistic-box>
+                            </section>
+
+                            <!-- Recipe Instructions & Ingredients -->
+                            <lightning-layout multiple-rows>
+                                <lightning-layout-item size="4" padding="around-small">
+                                    <h3 class="slds-text-heading_small slds-var-p-bottom_small slds-border_bottom">Ingredients</h3>
+                                    <ul class="slds-list_dotted">
+                                        <template for:each={recipe.ingredients} for:item="ingredient">
+                                            <li key={ingredient.name} class="slds-var-m-vertical_small">
+                                                <div class="slds-grid">
+                                                    <div class="slds-col slds-size_2-of-4">
+                                                        <strong>{ingredient.amount} {ingredient.unit}</strong>
+                                                    </div>
+                                                    <div class="slds-col slds-size_2-of-4">
+                                                        <span>{ingredient.name}</span>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        </template>
+                                    </ul>
+                                </lightning-layout-item>
+                                <lightning-layout-item size="8" padding="around-small">
+                                    <h3 class="slds-text-heading_small slds-var-p-bottom_small slds-border_bottom">Instructions</h3>
+                                    <ol class="slds-list_ordered">
+                                        <template for:each={recipe.instructions} for:item="instruction">
+                                            <li key={instruction} class="slds-var-m-vertical_small">
+                                                <span>{instruction}</span>
+                                            </li>
+                                        </template>
+                                    </ol>
+                                </lightning-layout-item>
+                            </lightning-layout>
+
+                            <!-- Chef's Tip -->
+                            <div class="tips">
+                                <div class="slds-grid">
+                                    <lightning-icon class="slds-var-m-right_small" icon-name="utility:light_bulb" alternative-text="Chef's Tip" size="small" title="Chef's Tip"></lightning-icon>
+                                    <h3 class="slds-text-heading_small">Chef's Tip!</h3>
+                                </div>
+                                <span>{recipe.tips}</span>
+                            </div>
+                            
+                        </div>
+                    </template>
+                </template>
+              
+            </lightning-layout-item>
+
+        </lightning-layout>
+
+        <template if:true={isLoading}>
+            <c-loading-spinner-utility-component size="48"></c-loading-spinner-utility-component>
+        </template>
+    </main>
+</template>

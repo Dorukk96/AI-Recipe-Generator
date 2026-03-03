@@ -1,0 +1,58 @@
+<template>
+    <form class="slds-box slds-var-p-around_medium">
+        <h1 class="slds-text-heading_large slds-p-around_small">Find your perfect recipe using AI</h1>
+        
+        <!-- Comma separated ingredients -->
+        <lightning-textarea 
+          name="ingredients"
+          label="Ingredients (separated by commas)" 
+          placeholder="e.g., tomato, bell peppers, mushroom, etc."
+          required
+          value={formData.ingredients}
+          onchange={formChangeHandler}>
+        </lightning-textarea>
+
+        <!-- Dietary options via Combobox -->
+        <lightning-combobox
+          name="dietaryRestrictions"
+          label="Dietary Restrictions"
+          placeholder="Select Restrictions"
+          options={dietaryOpts}
+          required
+          value={formData.dietaryRestrictions}
+          onchange={formChangeHandler}>
+        </lightning-combobox>
+
+        <!-- Meal Type Selection -->
+         <lightning-combobox
+          name="mealType"
+          label="Meal Type"
+          placeholder="Select Meal Type"
+          options={mealTypeOpts}
+          required
+          value={formData.mealType}
+          onchange={formChangeHandler}>
+        </lightning-combobox>
+
+        <!-- Input for Servings -->
+        <lightning-input 
+          type="number"
+          name="servings"
+          label="Servings"
+          required
+          value={formData.servings}
+          onchange={formChangeHandler}>
+        </lightning-input>
+
+        <br>
+        <!-- Button for Generating Recipe -->
+        <lightning-button 
+          class="slds-var-p-vertical_medium"
+          variant="brand"
+          label="Generate Recipes" 
+          icon-name="utility:recipe"
+          stretch
+          onclick={recipeGenerateHandler}>
+        </lightning-button>
+    </form>
+</template>

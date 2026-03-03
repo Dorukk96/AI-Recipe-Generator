@@ -1,0 +1,18 @@
+.app-container {
+    background: #f9fafb;
+}
+
+.slds-box {
+    background: #ffffff;
+}
+
+.tips {
+    background: #f9fafb;
+    padding: .75rem;
+    border-radius: .5rem;
+    box-shadow: 1px 1px 5px #cdcdcd;
+}
+
+.curved-borders {
+    border-radius: .5rem; /* 8px */
+}
